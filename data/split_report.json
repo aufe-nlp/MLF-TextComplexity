@@ -1,0 +1,256 @@
+{
+  "seed": 20261028,
+  "val_fraction": 0.1,
+  "datasets": {
+    "Chn": {
+      "classes": 2,
+      "source": "official ChnSentiCorp release, https://bj.bcebos.com/paddlehub-dataset/chnsenticorp.tar.gz; labels unchanged",
+      "source_files_sha256": {
+        "train": "0b2653c23e5c79f539472e90cb10522f0ada4b80d3da95572d8b48fda47d5b33",
+        "dev": "d129e443eac08ce7643013dad496a8edf282be39cac1a4f2ad080818b296b331",
+        "test": "34f9d71eba6096cd8689e18913d28cf9a5f3c18a6c2804cd13304a321738c4bc"
+      },
+      "original_train_rows": 9600,
+      "original_val_rows": 1200,
+      "original_test_rows": 1200,
+      "removed_empty": 0,
+      "removed_train_rows_also_in_test": 347,
+      "removed_train_rows_also_in_val": 344,
+      "removed_val_rows_also_in_test": 39,
+      "train": 8909,
+      "val": 1161,
+      "test": 1200,
+      "label_counts": {
+        "train": {
+          "0": 4328,
+          "1": 4581
+        },
+        "val": {
+          "0": 584,
+          "1": 577
+        },
+        "test": {
+          "0": 592,
+          "1": 608
+        }
+      },
+      "duplicate_texts_inside_test": 22,
+      "texts_with_conflicting_labels": 25,
+      "sha256": {
+        "train": "b161f4fcd9dcd6c0f2b5fa1724be49dd54bc55ea6091e126eb0098f2e846c9a4",
+        "val": "42f6e3dc119acfd16640ee0e0dd6494ac1dd9c31709a3cc91e48852838f83334",
+        "test": "34f9d71eba6096cd8689e18913d28cf9a5f3c18a6c2804cd13304a321738c4bc"
+      }
+    },
+    "Chn_all": {
+      "classes": 2,
+      "original_train_rows": 6212,
+      "original_test_rows": 1554,
+      "removed_empty": 1,
+      "removed_train_rows_also_in_test": 0,
+      "removed_train_rows_also_in_val": 0,
+      "train": 5590,
+      "val": 621,
+      "test": 1554,
+      "label_counts": {
+        "train": {
+          "0": 1759,
+          "1": 3831
+        },
+        "val": {
+          "0": 195,
+          "1": 426
+        },
+        "test": {
+          "0": 489,
+          "1": 1065
+        }
+      },
+      "duplicate_texts_inside_test": 0,
+      "texts_with_conflicting_labels": 0,
+      "sha256": {
+        "train": "f5e4bc892d612639f35086cbaf01f012ce458bf9cbbb4478687b694c95762caa",
+        "val": "b7a5d82a21448a99f1943fafcda4e4f1fef11d17f634979b46dbc15e65f192a8",
+        "test": "f9526d03f72473690004c101d0e0bcf1731dbc3c30588b4485edb3765cba7328"
+      }
+    },
+    "Weibo": {
+      "classes": 2,
+      "original_train_rows": 12000,
+      "original_test_rows": 3000,
+      "removed_empty": 0,
+      "removed_train_rows_also_in_test": 3,
+      "removed_train_rows_also_in_val": 0,
+      "train": 10798,
+      "val": 1199,
+      "test": 3000,
+      "label_counts": {
+        "train": {
+          "0": 5737,
+          "1": 5061
+        },
+        "val": {
+          "0": 637,
+          "1": 562
+        },
+        "test": {
+          "0": 1564,
+          "1": 1436
+        }
+      },
+      "duplicate_texts_inside_test": 0,
+      "texts_with_conflicting_labels": 7,
+      "sha256": {
+        "train": "1b74cf9cc4171669c471756eaa0e0bd2014b2f72076ff227df94865968e183c5",
+        "val": "79ce9afcdcc4d17efc2ea86cda56c3e90a5f226545b9ea3839cca5a63682905a",
+        "test": "eed47a681248d546ce786c65b341aa6f2240cd54edb52e9720ce8613e0a8f266"
+      }
+    },
+    "Waimai": {
+      "classes": 2,
+      "original_train_rows": 9589,
+      "original_test_rows": 2398,
+      "removed_empty": 0,
+      "removed_train_rows_also_in_test": 5,
+      "removed_train_rows_also_in_val": 0,
+      "train": 8625,
+      "val": 959,
+      "test": 2398,
+      "label_counts": {
+        "train": {
+          "0": 5748,
+          "1": 2877
+        },
+        "val": {
+          "0": 639,
+          "1": 320
+        },
+        "test": {
+          "0": 1598,
+          "1": 800
+        }
+      },
+      "duplicate_texts_inside_test": 0,
+      "texts_with_conflicting_labels": 3,
+      "sha256": {
+        "train": "5159721812a9e94f6f87f9899f6a0ef565b5881bfb8654a9302ab5b926e5ab5c",
+        "val": "99f40210835ee98eb6872dbbe48ee3ac8fd6d9482eab0c5b5ed1a791e2b6e43e",
+        "test": "cbc8fa78cd8f4ea6ebd28c1e45afc7db7dffefa4e60893a31ce91e5cefdfab27"
+      }
+    },
+    "Bili": {
+      "classes": 3,
+      "test_sampling": "stratified by label, same size as the original test file",
+      "original_train_rows": 4575,
+      "original_test_rows": 1144,
+      "removed_empty": 0,
+      "removed_train_rows_also_in_test": 0,
+      "removed_train_rows_also_in_val": 0,
+      "train": 4117,
+      "val": 458,
+      "test": 1144,
+      "label_counts": {
+        "train": {
+          "0": 1844,
+          "1": 1484,
+          "2": 789
+        },
+        "val": {
+          "0": 205,
+          "1": 165,
+          "2": 88
+        },
+        "test": {
+          "0": 512,
+          "1": 413,
+          "2": 219
+        }
+      },
+      "duplicate_texts_inside_test": 0,
+      "texts_with_conflicting_labels": 0,
+      "sha256": {
+        "train": "3dca3bd3491e793ef6a20c57f80a1251b2b47868e5c53db1a50c4200ae93010d",
+        "val": "9420a96183d442ddb391dd70d0deff2c386a7fbee27735ade01e6dfbaf17cdea",
+        "test": "e8577745b1ace8a3fa9e7234b84131a97edcecc66385ed8cf9ac69c511f44903"
+      },
+      "label_source": "three annotators, majority label; ties decided by a fourth person"
+    },
+    "Douyin": {
+      "classes": 3,
+      "test_sampling": "stratified by label, same size as the original test file",
+      "original_train_rows": 9000,
+      "original_test_rows": 2500,
+      "removed_empty": 0,
+      "removed_train_rows_also_in_test": 0,
+      "removed_train_rows_also_in_val": 0,
+      "train": 8100,
+      "val": 900,
+      "test": 2500,
+      "label_counts": {
+        "train": {
+          "0": 4133,
+          "1": 2464,
+          "2": 1503
+        },
+        "val": {
+          "0": 459,
+          "1": 274,
+          "2": 167
+        },
+        "test": {
+          "0": 1275,
+          "1": 761,
+          "2": 464
+        }
+      },
+      "duplicate_texts_inside_test": 0,
+      "texts_with_conflicting_labels": 0,
+      "sha256": {
+        "train": "87235fd17e12b76e7794bb686955f9688ec31d9ab2b54ac5b23aad0f8c839c6d",
+        "val": "284a9c9b64c0295bfc3d13d881f6b166dad3c427f0601d7d43b615b5a258faa3",
+        "test": "f266fef3c1e86c507836419a5d56892a7cb930842522186b362f3a404caff114"
+      },
+      "label_source": "three annotators, majority label; ties decided by a fourth person"
+    },
+    "Amazon": {
+      "classes": 3,
+      "source": "Multilingual Amazon Reviews Corpus, Chinese (Keung et al., EMNLP 2020), 3-class version C-MTEB/MultilingualSentiment-classification; academic research only, not redistributed",
+      "source_files_sha256": {
+        "train": "4a73f8135ea2a9855965ac4b28f7bc896ca175c6e0a6a9b89c259ba71da2b8d4",
+        "validation": "22f37c7f2fd8bd59af627d5457e2d9341afc86c1ceaaf0620f3c78473527c852",
+        "test": "0d0cde70cca02753f61f64f66ece94be1c094f57444263f5cac66de8fa31da8a"
+      },
+      "label_map": "source 0 positive, 1 neutral, 2 negative -> 0 negative, 1 neutral, 2 positive",
+      "sampling": "seed 20261107; train 3000 and val 300 per class; test = official test",
+      "original_train_rows": 120000,
+      "original_val_rows": 3000,
+      "original_test_rows": 3000,
+      "train": 9000,
+      "val": 900,
+      "test": 3000,
+      "label_counts": {
+        "train": {
+          "0": 3000,
+          "1": 3000,
+          "2": 3000
+        },
+        "val": {
+          "0": 300,
+          "1": 300,
+          "2": 300
+        },
+        "test": {
+          "0": 1000,
+          "1": 1000,
+          "2": 1000
+        }
+      },
+      "duplicate_texts_inside_test": 2,
+      "sha256": {
+        "train": "6925a677acdb3275b596551dcd1a9d658888799d57d17fd3eb4729e78a43ad50",
+        "val": "2f2235d4e9fe32b71b2b761fb804002cac39f3ba72f9e0f8740f324fac05e6d6",
+        "test": "7d8b64ac37b9bc1cc9f7a1a96fd08150c620235adca09d3d94d5fc1ca66e76e9"
+      }
+    }
+  }
+}

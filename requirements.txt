@@ -1,0 +1,10 @@
+# Versions used for the paper: Python 3.12, torch 2.8.0 + CUDA 12.8 (MLF);
+# transformers 4.53.3, peft 0.15.2; ltp 4.2.13, jieba 0.42.1 (complexity).
+torch>=2.5
+transformers>=4.51,<4.54
+peft>=0.13,<0.16
+accelerate>=0.30
+safetensors>=0.4
+numpy
+jieba==0.42.1
+ltp==4.2.13
