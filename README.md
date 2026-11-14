@@ -190,7 +190,6 @@ about the code, the data or the paper, please contact the corresponding author:
 
 - Zhiying Wei, Anhui University of Finance and Economics
   - weizhiying@aufe.edu.cn
-  - 17681235791@163.com
 
 ## License
 
