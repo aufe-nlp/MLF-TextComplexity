@@ -122,6 +122,10 @@ changes MLF's parameters: for a comment, the 10 most similar knowledge-base comm
 (cosine similarity of z) give a label share s, and the answer is
 argmax((1 - mu) p + mu s), Eq. (9). mu is chosen on the new dataset's validation
 set; the knowledge base holds training comments only and the test set never enters it.
+Amazon is trained once here, and Table 9, the continued training of Fig. 7 and Fig. 8
+all read that run. The Amazon numbers in `expected_results/` come from two trainings
+of the same recipe, so a fresh run reproduces them within the spread described at the
+end of this section.
 
 ## Expected results
 
@@ -170,7 +174,7 @@ With 100 comments: 0.8623 / 0.9119 / 0.8958 (Chn), 0.6182 / 0.7353 / 0.6646 (Bil
 
 **Fig. 8** (validation, change in Macro-F1): at least +3.19% for any number of
 neighbours from 1 to 50; with 10% of the comments in the knowledge base
-+2.43%, +14.63%, +16.22%; with 30% wrong labels +1.98%, +13.84%, +13.63%
++2.43%, +13.79%, +17.02%; with 30% wrong labels +1.98%, +11.79%, +14.02%
 (Waimai to Chn, Amazon to Bili, Amazon to Douyin).
 
 **How close a rerun should be.** The complexity numbers are exact. MLF runs on a GPU
@@ -178,9 +182,14 @@ are not bit-for-bit repeatable: with the same seed, data and GPU type, a rerun
 matched the original in the first epoch and then drifted slightly, so the chosen
 epoch can differ. Expect per-seed Macro-F1 within about one standard deviation of
 the table (for example about +-0.015 on Bili) and three-seed means within about
-0.01. The conclusions (MLF above the comparison models, the knowledge base helping
-only on a new and different dataset, retraining ahead of the knowledge base) hold
-across seeds.
+0.01. The Amazon rows are the most exposed, since each rests on a single training of
+a 3-class dataset whose training split has 9000 comments. Two trainings of the same
+recipe, same seeds and same data gave three-seed test Macro-F1 of 0.4939 for Amazon
+to Bili in one and 0.4665 in the other, with no knowledge base and nothing else
+changed, so read the Amazon rows as reproducible in sign and rough size rather than
+to the second decimal. The conclusions (MLF above the comparison models, the
+knowledge base helping only on a new and different dataset, retraining ahead of the
+knowledge base) hold across seeds.
 
 ## Contact
 

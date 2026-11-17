@@ -14,6 +14,9 @@ train() { python -m mlf.train --seeds 42,43,44 "$@"; }
 echo "== MLF trained on one dataset reads a new one (Table 9, Fig. 8)"
 train --datasets Waimai --cross Chn --save-weights --runs runs_few/source
 train --datasets Amazon --cross Bili,Douyin --save-weights --runs runs_few/source
+# Amazon is trained once. judge_cross (Table 9), the continued training of Fig. 7
+# (--init .../Amazon/weights.pt) and kb_sensitivity (Fig. 8) all read this same run,
+# so the two sections report numbers obtained from the same weights.
 train --datasets Bili --cross Douyin,Amazon --runs runs_cross
 train --datasets Douyin --cross Bili,Amazon --runs runs_cross
 
