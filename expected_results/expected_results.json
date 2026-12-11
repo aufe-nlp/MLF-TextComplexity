@@ -1,5 +1,5 @@
 {
- "about": "Numbers of the paper. Macro-F1 on the test set unless marked val; mean of seeds 42, 43, 44. See README for which scripts reproduce which table.",
+ "about": "Numbers of the paper. Macro-F1 on the test set unless marked val; mean of seeds 42, 43, 44.",
  "table4_complexity": {
   "Chn": {
    "alpha": 0.015,
