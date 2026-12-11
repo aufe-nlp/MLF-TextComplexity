@@ -123,7 +123,10 @@ changes MLF's parameters: for a comment, the 10 most similar knowledge-base comm
 argmax((1 - mu) p + mu s), Eq. (9). mu is chosen on the new dataset's validation
 set; the knowledge base holds training comments only and the test set never enters it.
 Amazon is trained once here, and Table 9, the continued training of Fig. 7 and Fig. 8
-all read that run. The Amazon numbers in `expected_results/` come from two trainings
+all read that run. The script covers Table 9, Fig. 8 and the Chn, Bili and Douyin
+panels of Fig. 7; the two Amazon panels of Fig. 7 (Bili to Amazon and Douyin to
+Amazon) use Amazon as the target and the same procedure, and their numbers are in
+`expected_results/`. The Amazon numbers in `expected_results/` come from two trainings
 of the same recipe, so a fresh run reproduces them within the spread described at the
 end of this section.
 
@@ -131,7 +134,7 @@ end of this section.
 
 All numbers are on the test set and are means over seeds 42, 43 and 44 unless
 marked otherwise. `expected_results/expected_results.json` has every number
-below plus the per-seed values.
+below plus the per-seed values where available.
 
 **Table 4, corpus complexity lambda(c)** (exact; no randomness)
 
@@ -147,6 +150,28 @@ below plus the per-seed values.
 | Std over seeds | 0.0034 | 0.0051  | 0.0015 | 0.0016 | 0.0147 | 0.0047 |        |
 | Accuracy       | 0.9381 | 0.9329  | 0.9676 | 0.9213 | 0.8126 | 0.8269 |        |
 
+**Table 8, encoder and head** (test Macro-F1, mean +- standard deviation over seeds 42-44)
+
+| Head   | Encoder                   | Bili            | Douyin          | Chn_all         | Mean   |
+| ------ | ------------------------- | --------------- | --------------- | --------------- | ------ |
+| fusion | RoBERTa-wwm-ext-base      | 0.7214 +- 0.0066 | 0.7808 +- 0.0061 | 0.9044 +- 0.0004 | 0.8022 |
+| fusion | RoBERTa-wwm-ext-large     | 0.7407 +- 0.0048 | 0.7844 +- 0.0069 | 0.9040 +- 0.0113 | 0.8097 |
+| fusion | Erlangshen-DeBERTa-v2-710M | 0.7357 +- 0.0092 | 0.7895 +- 0.0055 | 0.9108 +- 0.0028 | 0.8120 |
+| fusion | Qwen3-0.6B-Base           | 0.7357 +- 0.0121 | 0.7829 +- 0.0082 | 0.9099 +- 0.0036 | 0.8095 |
+| fusion | Qwen3-1.7B-Base           | 0.7779 +- 0.0090 | 0.8090 +- 0.0102 | 0.9180 +- 0.0044 | 0.8350 |
+| fusion | Qwen3-4B-Base             | 0.8068 +- 0.0080 | 0.8208 +- 0.0047 | 0.9185 +- 0.0012 | 0.8487 |
+| fusion | Qwen3-8B-Base             | 0.8278 +- 0.0143 | 0.8370 +- 0.0026 | 0.9222 +- 0.0056 | 0.8623 |
+| plain  | Qwen3-0.6B-Base           | 0.7398 +- 0.0149 | 0.7871 +- 0.0081 | 0.9052 +- 0.0045 | 0.8107 |
+| plain  | Qwen3-1.7B-Base           | 0.7817 +- 0.0055 | 0.8105 +- 0.0067 | 0.9119 +- 0.0051 | 0.8347 |
+| plain  | Qwen3-4B-Base             | 0.8083 +- 0.0034 | 0.8246 +- 0.0072 | 0.9197 +- 0.0044 | 0.8509 |
+| plain  | Qwen3-8B-Base             | 0.8340 +- 0.0102 | 0.8378 +- 0.0107 | 0.9239 +- 0.0095 | 0.8652 |
+
+`fusion` is the paper's three-layer fusion with attention pooling and the
+classifier; `plain` is the last token of the last layer with a linear layer. The
+RoBERTa and DeBERTa rows fine-tune all parameters (learning rate 1e-5 to 3e-5);
+the Qwen3 rows use the Table 3 recipe. The eleven rows vary the encoder and the
+head; the numbers are in `expected_results/expected_results.json`.
+
 **Section 5.4, knowledge base on the dataset MLF was trained on**: validation
 Macro-F1 changes by +0.02% on average over the six datasets and by at most 0.6% on
 any one; the 10 neighbours' majority label equals MLF's prediction for 94.7%-99.8%
@@ -154,23 +179,28 @@ of validation comments.
 
 **Table 9, knowledge base on a new dataset** (test Macro-F1)
 
-| Training dataset | New dataset | Without                            | With knowledge base |
-| ---------------- | ----------- | ---------------------------------- | ------------------- |
-| Waimai           | Chn         | 0.8575                             | 0.9075              |
-| Amazon           | Bili        | 0.4939                             | 0.6773              |
-| Amazon           | Douyin      | 0.5234                             | 0.7054              |
-| Bili             | Amazon      | 0.6445                             | 0.7640              |
-| Bili             | Douyin      | validation +0.67%, test not scored |                     |
-| Douyin           | Bili        | validation -0.39%, test not scored |                     |
+| Training dataset | New dataset | Without | With knowledge base |
+| ---------------- | ----------- | ------- | ------------------- |
+| Waimai           | Chn         | 0.8575  | 0.9075              |
+| Amazon           | Bili        | 0.4939  | 0.6773              |
+| Douyin           | Bili        | 0.7901  | 0.7955              |
+| Amazon           | Douyin      | 0.5234  | 0.7054              |
+| Bili             | Douyin      | 0.8054  | 0.7998              |
+| Bili             | Amazon      | 0.6445  | 0.7640              |
+| Douyin           | Amazon      | 0.6181  | 0.7703              |
+
+Five directions pass the knowledge-base rules; on Bili-Douyin the change stays
+within 0.6% either way.
 
 **Fig. 7, 1000 verified comments** (test Macro-F1; knowledge base / from scratch / continued)
 
-| Chn                      | Bili                     | Douyin                   |
-| ------------------------ | ------------------------ | ------------------------ |
-| 0.8892 / 0.9247 / 0.9219 | 0.6354 / 0.7926 / 0.7736 | 0.6551 / 0.8014 / 0.7850 |
+| Waimai to Chn            | Amazon to Bili           | Amazon to Douyin         | Bili to Amazon           | Douyin to Amazon         |
+| ------------------------ | ------------------------ | ------------------------ | ------------------------ | ------------------------ |
+| 0.8892 / 0.9247 / 0.9219 | 0.6354 / 0.7926 / 0.7736 | 0.6551 / 0.8014 / 0.7850 | 0.7540 / 0.7885 / 0.7892 | 0.7638 / 0.7885 / 0.7911 |
 
-With 100 comments: 0.8623 / 0.9119 / 0.8958 (Chn), 0.6182 / 0.7353 / 0.6646 (Bili),
-0.6256 / 0.7559 / 0.7184 (Douyin).
+With 100 comments: 0.8623 / 0.9119 / 0.8958 (Waimai to Chn), 0.6182 / 0.7353 / 0.6646
+(Amazon to Bili), 0.6256 / 0.7559 / 0.7184 (Amazon to Douyin), 0.7132 / 0.7740 / 0.7618
+(Bili to Amazon), 0.7206 / 0.7740 / 0.7746 (Douyin to Amazon).
 
 **Fig. 8** (validation, change in Macro-F1): at least +3.19% for any number of
 neighbours from 1 to 50; with 10% of the comments in the knowledge base

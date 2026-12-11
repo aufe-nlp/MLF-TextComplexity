@@ -1,5 +1,5 @@
 {
- "about": "Numbers of the paper that the code in this repository reproduces. Macro-F1 on the test set unless marked val; mean of seeds 42, 43, 44.",
+ "about": "Numbers of the paper. Macro-F1 on the test set unless marked val; mean of seeds 42, 43, 44. See README for which scripts reproduce which table.",
  "table4_complexity": {
   "Chn": {
    "alpha": 0.015,
@@ -169,6 +169,22 @@
    "MLF_train_acc": 0.948
   }
  },
+ "table8_encoder_head": {
+  "note": "Test Macro-F1 [mean, sd] over seeds 42-44. Head 'fusion' is the paper's three-layer fusion with attention pooling and the classifier; 'plain' is the last token of the last layer with a linear classifier.",
+  "rows": [
+   {"head": "fusion", "encoder": "RoBERTa-wwm-ext-base", "Bili": [0.7214, 0.0066], "Douyin": [0.7808, 0.0061], "Chn_all": [0.9044, 0.0004], "mean": 0.8022},
+   {"head": "fusion", "encoder": "RoBERTa-wwm-ext-large", "Bili": [0.7407, 0.0048], "Douyin": [0.7844, 0.0069], "Chn_all": [0.904, 0.0113], "mean": 0.8097},
+   {"head": "fusion", "encoder": "Erlangshen-DeBERTa-v2-710M", "Bili": [0.7357, 0.0092], "Douyin": [0.7895, 0.0055], "Chn_all": [0.9108, 0.0028], "mean": 0.812},
+   {"head": "fusion", "encoder": "Qwen3-0.6B-Base", "Bili": [0.7357, 0.0121], "Douyin": [0.7829, 0.0082], "Chn_all": [0.9099, 0.0036], "mean": 0.8095},
+   {"head": "fusion", "encoder": "Qwen3-1.7B-Base", "Bili": [0.7779, 0.009], "Douyin": [0.809, 0.0102], "Chn_all": [0.918, 0.0044], "mean": 0.835},
+   {"head": "fusion", "encoder": "Qwen3-4B-Base", "Bili": [0.8068, 0.008], "Douyin": [0.8208, 0.0047], "Chn_all": [0.9185, 0.0012], "mean": 0.8487},
+   {"head": "fusion", "encoder": "Qwen3-8B-Base", "Bili": [0.8278, 0.0143], "Douyin": [0.837, 0.0026], "Chn_all": [0.9222, 0.0056], "mean": 0.8623},
+   {"head": "plain", "encoder": "Qwen3-0.6B-Base", "Bili": [0.7398, 0.0149], "Douyin": [0.7871, 0.0081], "Chn_all": [0.9052, 0.0045], "mean": 0.8107},
+   {"head": "plain", "encoder": "Qwen3-1.7B-Base", "Bili": [0.7817, 0.0055], "Douyin": [0.8105, 0.0067], "Chn_all": [0.9119, 0.0051], "mean": 0.8347},
+   {"head": "plain", "encoder": "Qwen3-4B-Base", "Bili": [0.8083, 0.0034], "Douyin": [0.8246, 0.0072], "Chn_all": [0.9197, 0.0044], "mean": 0.8509},
+   {"head": "plain", "encoder": "Qwen3-8B-Base", "Bili": [0.834, 0.0102], "Douyin": [0.8378, 0.0107], "Chn_all": [0.9239, 0.0095], "mean": 0.8652}
+  ]
+ },
  "table9_new_dataset_kb": {
   "Waimai->Chn": {
    "val_MLF_alone": 0.8619,
@@ -216,7 +232,9 @@
    "val_shuffled_labels_pct": 0.02,
    "val_own_predictions_pct": -0.0,
    "val_neighbours_only": 0.8026,
-   "passes_rules": false
+   "passes_rules": false,
+   "test_MLF_alone": 0.8054,
+   "test_with_kb": 0.7998
   },
   "Douyin->Bili": {
    "val_MLF_alone": 0.7813,
@@ -224,7 +242,19 @@
    "val_shuffled_labels_pct": -0.08,
    "val_own_predictions_pct": -0.11,
    "val_neighbours_only": 0.7808,
-   "passes_rules": false
+   "passes_rules": false,
+   "test_MLF_alone": 0.7901,
+   "test_with_kb": 0.7955
+  },
+  "Douyin->Amazon": {
+   "val_MLF_alone": 0.6079,
+   "val_change_pct": 16.19,
+   "val_shuffled_labels_pct": -0.08,
+   "val_own_predictions_pct": -0.15,
+   "val_neighbours_only": 0.768,
+   "passes_rules": true,
+   "test_MLF_alone": 0.6181,
+   "test_with_kb": 0.7703
   }
  },
  "fig7_few_comments": {
@@ -266,6 +296,32 @@
     "continued_training": 0.785
    },
    "source": "Amazon"
+  },
+  "Amazon_from_Bili": {
+   "100": {
+    "knowledge_base": 0.7132,
+    "train_from_scratch": 0.774,
+    "continued_training": 0.7618
+   },
+   "1000": {
+    "knowledge_base": 0.754,
+    "train_from_scratch": 0.7885,
+    "continued_training": 0.7892
+   },
+   "source": "Bili"
+  },
+  "Amazon_from_Douyin": {
+   "100": {
+    "knowledge_base": 0.7206,
+    "train_from_scratch": 0.774,
+    "continued_training": 0.7746
+   },
+   "1000": {
+    "knowledge_base": 0.7638,
+    "train_from_scratch": 0.7885,
+    "continued_training": 0.7911
+   },
+   "source": "Douyin"
   }
  },
  "fig8_sensitivity_val_change_pct": {
